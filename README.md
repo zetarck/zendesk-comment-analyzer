@@ -77,17 +77,7 @@ ollama serve
 
 ---
 
-## Cómo obtener la API Key de Zendesk
 
-1. Ve a **Admin Center** → **Apps and integrations** → **Zendesk API**
-2. Haz clic en **Add API token**
-3. Copia el token generado y pégalo en `.env` como `ZENDESK_API_KEY`
-
->  La autenticación usa el formato `email/token` + API token (no password).
-
----
-
-##  Uso
 
 ### Listar grupos disponibles
 
@@ -173,46 +163,4 @@ El script aplica una **pausa configurable** (`RATE_LIMIT_PAUSE`) entre cada requ
 
 ---
 
-##  Cómo funciona el análisis con IA
 
-1. Se construye un prompt con todos los tickets y comentarios organizados
-2. Se envía al modelo local de Ollama junto con instrucciones del sistema
-3. El modelo genera un informe con:
-   - **Resumen ejecutivo** de los hallazgos
-   - **Análisis por categoría** de problema
-   - **Evaluación de agentes** (tono, calidad, tiempos)
-   - **Tickets críticos** que requieren atención
-   - **Tendencias y patrones**
-   - **Recomendaciones** de mejora
-
----
-
-##  Seguridad
-
-- Las credenciales se guardan **únicamente** en el archivo `.env`
-- Añade `.env` a tu `.gitignore` si usas control de versiones
-- Nunca expongas tu API Key de Zendesk en el código fuente
-
-```gitignore
-# .gitignore recomendado
-.env
-output/
-__pycache__/
-.venv/
-```
-
----
-
-##  Solución de problemas
-
-**Error: "Autenticación fallida"**
-→ Verifica que el email y API key sean correctos. El formato debe ser `email@empresa.com/token` + el token.
-
-**Error: "No se puede conectar a Ollama"**
-→ Ejecuta `ollama serve` en una terminal separada antes de correr el script.
-
-**El modelo tarda mucho**
-→ Es normal en hardware sin GPU. Prueba con un modelo más ligero: `ollama pull llama3.2:1b`
-
-**No se encuentran tickets**
-→ Usa `--list-groups` para verificar el ID del grupo correcto.
